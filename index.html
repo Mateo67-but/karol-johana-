@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#03040a">
+  <title>Feliz Año Nuevo</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+:root{--red:#ff244f;--pink:#ff7892;--gold:#ffd5a0;--ink:#03040a}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink)}
+body{font-family:Montserrat, sans-serif;color:#fff}
+#experience{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 70%,#160b19 0%,#070711 48%,#020309 100%)}
+.night-sky{position:absolute;inset:0;opacity:0;transition:opacity 3.2s ease;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#1d1830 0%,#080b1b 42%,#02040c 100%)}
+#experience.sky-on .night-sky{opacity:1}
+.aurora{position:absolute;left:-25%;width:150%;height:58%;top:-15%;filter:blur(28px);opacity:0;transform:rotate(-8deg) scaleX(1.1);mix-blend-mode:screen;transition:opacity 4s ease}
+.sky-on .aurora{opacity:1}
+.aurora-one{background:linear-gradient(112deg,transparent 12%,rgba(38,255,185,.04) 27%,rgba(48,255,177,.28) 39%,rgba(84,182,255,.22) 51%,rgba(175,88,255,.13) 64%,transparent 78%);clip-path:polygon(0 36%,18% 18%,34% 38%,52% 5%,69% 28%,84% 12%,100% 39%,100% 66%,81% 49%,65% 72%,48% 39%,31% 75%,13% 54%,0 73%)}
+.aurora-two{top:2%;height:48%;filter:blur(38px);transform:rotate(9deg);background:linear-gradient(100deg,transparent 15%,rgba(36,150,255,.08) 30%,rgba(72,255,194,.25) 46%,rgba(115,255,205,.12) 60%,transparent 83%);clip-path:polygon(0 50%,20% 28%,39% 47%,58% 15%,78% 37%,100% 24%,100% 63%,78% 52%,59% 75%,39% 56%,19% 79%,0 68%)}
+.aurora-three{top:14%;height:36%;filter:blur(45px);transform:rotate(-3deg);background:linear-gradient(90deg,transparent,rgba(80,80,255,.12),rgba(30,255,176,.18),transparent);clip-path:polygon(0 50%,30% 12%,55% 45%,75% 9%,100% 42%,100% 75%,75% 48%,55% 80%,30% 47%,0 80%)}
+.sky-on .aurora-one{animation:auroraFlow 15s ease-in-out infinite alternate}
+.sky-on .aurora-two{animation:auroraFlow 19s ease-in-out infinite alternate-reverse}
+.sky-on .aurora-three{animation:auroraFlow 22s ease-in-out infinite alternate}
+@keyframes auroraFlow{from{transform:translateX(-4%) rotate(-8deg) scaleX(1.05)}to{transform:translateX(5%) rotate(5deg) scaleX(1.16)}}
+.stars{position:absolute;inset:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(210,235,255,.7);animation:twinkle var(--d) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1.5)}}
+.horizon-glow{position:absolute;bottom:-20%;left:10%;width:80%;height:45%;background:radial-gradient(ellipse,rgba(84,55,102,.25),transparent 70%);filter:blur(24px)}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 2s}
+.sky-on #fireworks{opacity:1}
+:root{--water:82%}
+.opening{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;transition:opacity 2s}
+.opening.calm{opacity:.25}
+.garden{position:absolute;inset:0;z-index:3;pointer-events:none}
+.roses{position:absolute;left:50%;bottom:calc(18% - 20px);width:min(96vw,640px);height:54%;transform:translateX(-50%);overflow:visible}
+.stem{fill:none;stroke:#7dff4a;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 6px #35d81f)}
+.grow .stem{animation:draw 1.3s ease-out forwards}
+@keyframes draw{3%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.leaf{fill:url(#leafG);fill-opacity:.55;stroke:#8dff5a;stroke-width:1.5;filter:drop-shadow(0 0 5px #46e82a);opacity:0;transition:opacity 1s .8s}
+.grow .leaf{opacity:1}
+.head{filter:drop-shadow(0 0 6px rgba(255,50,110,.7))}
+.pt{stroke-linejoin:round;transform:scale(0);opacity:0;transition:transform 1.8s cubic-bezier(.3,.7,.3,1),opacity .7s}
+.grow .pt{transform:scale(1);opacity:1}
+.sepal{fill:#14684a;stroke:#5dffb0;stroke-width:1}
+.wrap{opacity:0;transition:opacity 1.8s;stroke-linejoin:round}
+.tied .wrap{opacity:1}
+.greeting{position:absolute;z-index:6;top:9%;left:0;width:100%;text-align:center;opacity:0;transform:translateY(20px);transition:opacity 2.2s ease,transform 2.2s ease;text-shadow:0 2px 25px rgba(0,0,0,.7)}
+.sky-on .greeting{opacity:1;transform:translateY(0);transition-delay:1s}
+.eyebrow{font-size:clamp(9px,1.4vw,12px);letter-spacing:.48em;color:#b8e7dc;margin-bottom:13px}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,7.2vw,82px);font-weight:500;line-height:.95;margin:0;color:#fff1e8;text-shadow:0 0 18px rgba(255,190,160,.25),0 0 45px rgba(255,70,105,.2)}
+.greeting p{font-size:clamp(10px,1.7vw,14px);letter-spacing:.13em;color:#d6d8e8;margin:16px 0 0;font-weight:300}
+.title-rule{width:70px;height:1px;margin:22px auto 0;background:linear-gradient(90deg,transparent,#eec9ad,transparent)}
+.signature{position:absolute;z-index:6;bottom:2.5%;width:100%;text-align:center;font-size:9px;letter-spacing:.22em;color:rgba(232,222,231,.55);opacity:0;transition:opacity 2s}
+.sky-on .signature{opacity:1;transition-delay:2s}
+.replay-hint{position:absolute;z-index:7;bottom:18px;left:18px;font-size:9px;letter-spacing:.08em;color:rgba(255,255,255,.42);opacity:0;transition:opacity 2s}
+.replay{position:absolute;z-index:8;right:18px;bottom:14px;border:1px solid rgba(255,255,255,.25);background:rgba(5,8,18,.35);color:#fff;border-radius:50%;width:35px;height:35px;font-size:21px;cursor:pointer;opacity:0;transition:opacity 2s,background .2s}
+.replay:hover{background:rgba(255,255,255,.16)}
+.sky-on .replay,.sky-on .replay-hint{opacity:.75;transition-delay:4s}
+@media(max-width:600px){.greeting{top:10%}.greeting p{letter-spacing:.06em}.signature{font-size:8px}.replay-hint{max-width:190px;line-height:1.5}}
+
+
+/* Pantalla de bienvenida: la secuencia no comienza hasta pulsar Iniciar. */
+.start-screen{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#17101b 0%,#090811 48%,#020309 100%);transition:opacity 1.35s ease,visibility 1.35s ease}
+.start-screen.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.start-stars{position:absolute;inset:0;opacity:.7;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 82% 22%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 67% 71%,#fff 99%,transparent),radial-gradient(1px 1px at 27% 79%,#fff 99%,transparent),radial-gradient(1px 1px at 48% 13%,#fff 99%,transparent),radial-gradient(1px 1px at 91% 61%,#fff 99%,transparent);background-size:310px 270px}
+.start-content{position:relative;text-align:center;width:min(90%,720px);padding:30px 16px}
+.start-eyebrow{font-size:clamp(8px,1.5vw,11px);letter-spacing:.34em;color:#c5a9b5;margin-bottom:24px}
+.start-content h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(42px,8vw,82px);font-weight:400;line-height:.98;letter-spacing:.015em;color:#fff0e9;text-shadow:0 0 35px rgba(255,92,130,.18);margin:0}
+.start-content p{font-size:clamp(11px,1.8vw,14px);font-weight:300;letter-spacing:.09em;color:rgba(236,222,231,.72);margin:23px 0 34px}
+.start-button{display:inline-flex;align-items:center;justify-content:center;gap:17px;min-width:190px;padding:15px 28px;border:1px solid rgba(255,185,190,.72);border-radius:999px;background:linear-gradient(135deg,rgba(117,20,48,.55),rgba(35,13,31,.72));color:#fff5f0;font:500 12px Montserrat,sans-serif;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 25px rgba(255,42,89,.13),inset 0 0 18px rgba(255,140,160,.06);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.start-button:hover{transform:translateY(-2px);border-color:#ffd0d3;box-shadow:0 0 34px rgba(255,42,89,.28),inset 0 0 18px rgba(255,140,160,.1)}
+.start-button:active{transform:translateY(1px) scale(.98)}
+.start-button:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.start-arrow{font-size:16px;color:#ffc2c7}
+.start-footnote{position:absolute;bottom:25px;left:0;width:100%;text-align:center;font-size:8px;letter-spacing:.28em;color:rgba(225,205,215,.38)}
+@media(max-width:600px){.start-eyebrow{letter-spacing:.2em;line-height:1.8}.start-content p{line-height:1.8}.start-button{min-width:175px}}
+
+/* estilo neón de líneas */
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.ln.glow{stroke:#ff1f3d;stroke-width:4.5}
+.ln.core{stroke:#ffc1c4;stroke-width:1.2}
+.grow .ln{animation:draw 1.4s ease-out forwards}
+.head{filter:drop-shadow(0 0 4px #ff1f3d) drop-shadow(0 0 11px #c4001d)}
+.body{fill:#2a0208;fill-opacity:0;transition:fill-opacity 1.5s 1s}
+.grow .body{fill-opacity:.82}
+.sepal{fill:none;stroke:#8dff5a;stroke-width:2;opacity:0;transition:opacity 1s .8s}
+.grow .sepal{opacity:1}
+.leaf{fill:#0d3a08;fill-opacity:.25;stroke-width:1.8}
+.paper{fill:#1c0308;fill-opacity:.55;stroke:#ff5266;stroke-width:2.2}
+.paper.back{fill-opacity:.3}
+.fold{fill:none;stroke:#ff8a96;stroke-width:1.1;opacity:.75}
+.bow{fill:#3a0410;stroke:#ff8a96;stroke-width:2.6}
+g.wrap,.paper.back{filter:drop-shadow(0 0 5px #ff1f3d) drop-shadow(0 0 12px #b0001c)}
+#aurora{position:absolute;inset:0;width:100%;height:100%}
+.greeting .eyebrow,.greeting p{padding:0 20px;line-height:1.7}
+.start-content h1{font-size:clamp(28px,4.8vw,54px);line-height:1.15}.start-eyebrow{padding:0 12px;line-height:1.8}
+.start-content{width:min(94%,900px)}.start-content h1{text-wrap:balance}
+</style>
+</head>
+<body>
+  <main id="experience" aria-label="Experiencia animada de Año Nuevo">
+    <div class="start-screen" id="startScreen">
+      <div class="start-stars" aria-hidden="true"></div>
+      <div class="start-content">
+        <div class="start-eyebrow">UN AÑO, GRACIAS POR ESTAR A MI LADO</div>
+        <h1>Un año se va. Quiero iniciar el nuevo y que tú estés en él.<br>Iniciamos este nuevo año juntos.</h1>
+        <p>Cuando estés listo, deja que comience la magia.</p>
+        <button id="startButton" class="start-button" type="button">
+          <span>Iniciar</span><span class="start-arrow" aria-hidden="true">✦</span>
+        </button>
+      </div>
+      <div class="start-footnote">UNA EXPERIENCIA PARA RECIBIR EL AÑO NUEVO</div>
+    </div>
+    <div class="night-sky" aria-hidden="true">
+      <canvas id="aurora"></canvas>
+      <div class="stars" id="stars"></div>
+      <div class="horizon-glow"></div>
+    </div>
+
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <canvas class="opening" id="opening" aria-hidden="true"></canvas>
+
+    <section class="garden" aria-hidden="true">
+      <svg class="roses" id="flowers" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet"></svg>
+    </section>
+
+    <div class="greeting" id="greeting">
+      <div class="eyebrow">LA CONTINUACIÓN DE LOS BELLOS MOMENTOS</div>
+      <h1>¡Feliz Año Nuevo!</h1>
+      <p>Que la luz siempre me guíe hacia tus brazos y me permita tenerte a mi lado.</p>
+      <div class="title-rule"></div>
+    </div>
+
+    <div class="signature">Con cariño, para celebrar lo que viene.</div>
+    <div class="replay-hint" id="replayHint">La magia continúa · toca para volver a vivirla</div>
+    <button id="replay" class="replay" aria-label="Repetir animación" title="Repetir animación">↻</button>
+  </main>
+  <script>
+const $ = s => document.querySelector(s);
+const experience = $('#experience');
+const flowersHost = $('#flowers');
+const opening = $('#opening');
+const replay = $('#replay');
+const startScreen = $('#startScreen');
+const startButton = $('#startButton');
+const canvas = $('#fireworks');
+const ctx = canvas.getContext('2d');
+
+// Cada rosa: [x, y] al florecer y [bx, by] dentro del ramo; s = tamaño.
+const roses = [
+  {x:300,y:90, bx:300,by:135,s:1.05},{x:180,y:150,bx:232,by:165,s:.95},{x:420,y:145,bx:368,by:165,s:.95},
+  {x:85, y:260,bx:190,by:232,s:.85},{x:515,y:260,bx:410,by:232,s:.85},{x:215,y:280,bx:264,by:240,s:.9},{x:385,y:275,bx:336,by:242,s:.9}
+];
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+// Rosa de perfil dibujada con luz: [trazo, retraso en segundos]
+const lines=[
+  ['M-22 -12C-24 -32-8 -40 6 -37C22 -34 28 -22 22 -10C14 2-12 2-22 -12',0],
+  ['M-13 -19C-10 -32 14 -33 16 -21C17 -11 2 -8-5 -14C-10 -21 0 -28 7 -24C12 -20 7 -16 2 -18',.1],
+  ['M-18 -28C-6 -44 16 -42 22 -28M-20 -10C-6 -2 12 -4 22 -18',.3],
+  ['M-28 -10C-28 14-10 24 6 23C22 22 32 8 30 -14C20 2 6 8-8 6C-18 4-25 -2-28 -10Z',.5],
+  ['M-25 -28C-36 -30-41 -20-38 -2M24 -30C37 -32 43 -20 39 -2M-24 -34C-12 -50 14 -52 27 -36',.7],
+  ['M-42 -12C-46 20-24 42 0 42C26 42 46 20 43 -16C36 8 20 22-2 22C-22 22-36 8-42 -12Z',.9],
+  ['M-4 42C-36 42-54 16-47 -18C-38 -20-30 -12-28 -4M4 42C36 40 54 14 47 -20C38 -20 31 -12 29 -4',1.1],
+  ['M-34 8C-26 28-10 34 6 34M36 4C32 20 24 28 14 32M-30 -20C-30 -26-26 -30-20 -32',1.3]
+];
+function roseHead(){
+  const draw=(cls,d,t)=>`<path class="ln ${cls}" pathLength="1" style="animation-delay:${t}s" d="${d}"/>`;
+  return `<g transform="scale(1.05)">
+    <path class="body" d="M0 42C-36 42-54 16-47 -18L-38 -18C-42 -34-30 -36-24 -34C-12 -52 14 -52 27 -36C40 -36 44 -26 41 -18L47 -20C54 14 36 42 0 42Z"/>
+    ${lines.map(([d,t])=>draw('glow',d,t)+draw('core',d,t)).join('')}
+  </g>`;
+}
+const grad=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+let roseEls=[];
+function setBouquet(k){ // k: 0 = separadas, 1 = ramo
+  roses.forEach((p,i)=>{
+    const x=p.x+(p.bx-p.x)*k, y=p.y+(p.by-p.y)*k, fy=500-105*k;
+    const tail=300-(p.bx-300)*.35*k, base=y+36*p.s;
+    const [stem,leaf,head]=roseEls[i];
+    stem.setAttribute('d',`M${tail} ${fy+75*k}L300 ${fy}Q${300+(x-300)*.2} ${(fy+base)/2+30} ${x} ${base}`);
+    const d=p.x<300?-1:1, lx=300+(x-300)*.42, ly=fy-(fy-base)*.42;
+    leaf.setAttribute('d',i<3?'':`M${lx} ${ly}q${d*24} -34 ${d*58} -18q${-d*18} 34 ${-d*58} 18l${d*40} -13`+[14,27,40].map(n=>`M${lx+d*n} ${ly-n*.33}l${d*10} -10M${lx+d*n} ${ly-n*.33}l${d*12} 8`).join(''));
+    head.setAttribute('transform',`translate(${x} ${y}) scale(${p.s})`);
+  });
+}
+function buildFlowers(){
+  flowersHost.innerHTML=`
+  ${roses.map(()=>`<g class="rose"><path class="stem" pathLength="1"/><path class="leaf"/></g>`).join('')}
+  ${roses.map((_,i)=>`<g class="rose"><path class="sepal" d="M0 44Q-18 46-30 66Q-10 62-4 52Q-4 68 0 76Q4 68 4 52Q10 62 30 66Q18 46 0 44Z"/>${roseHead()}</g>`).join('')}
+  <g class="wrap">
+    <path class="bow" d="M300 398C262 356 222 384 242 410C262 430 288 412 300 398C338 356 378 384 358 410C338 430 312 412 300 398ZM292 401Q282 445 252 474L274 468L280 488Q298 446 298 405M308 401Q318 445 348 474L326 468L320 488Q302 446 302 405"/>
+    <circle class="bow" cx="300" cy="399" r="8"/>
+  </g>
+  </g>`;
+  const g=[...flowersHost.querySelectorAll('.rose')];
+  roseEls=roses.map((_,i)=>[g[i].children[0],g[i].children[1],g[i+roses.length]]);
+  setBouquet(0);
+}
+
+// ---- Agua: gota con gravedad, salpicadura, rebote y ondas ----
+const water=$('#opening'), wx=water.getContext('2d');
+let waterRaf=0;
+function playWater(){
+  cancelAnimationFrame(waterRaf);
+  const W=water.clientWidth,H=water.clientHeight,dpr=devicePixelRatio||1;
+  water.width=W*dpr;water.height=H*dpr;wx.setTransform(dpr,0,0,dpr,0,0);
+  const cx=W/2,sy=H*.82,top=H*.12,R=9,FORM=900,FALL=900,HIT=FORM+FALL;
+  const bits=Array.from({length:26},()=>({vx:(Math.random()-.5)*190,vy:-(90+Math.random()*230),r:1+Math.random()*2.4}));
+  const t0=performance.now();
+  function drop(x,y,r,stretch){ // forma de lágrima
+    const g=wx.createRadialGradient(x-r*.35,y-r*.3,1,x,y,r*1.4);
+    g.addColorStop(0,'#fff');g.addColorStop(.35,'#9eeaff');g.addColorStop(1,'rgba(20,120,200,.75)');
+    wx.fillStyle=g;wx.shadowColor='#45cfff';wx.shadowBlur=16;
+    wx.beginPath();wx.moveTo(x,y-r*stretch);
+    wx.bezierCurveTo(x+r*.25,y-r*stretch*.55,x+r,y-r*.6,x+r,y);
+    wx.arc(x,y,r,0,Math.PI);
+    wx.bezierCurveTo(x-r,y-r*.6,x-r*.25,y-r*stretch*.55,x,y-r*stretch);
+    wx.fill();wx.shadowBlur=0;
+  }
+  function frame(now){
+    const t=now-t0;wx.clearRect(0,0,W,H);
+    const g=wx.createLinearGradient(W*.1,0,W*.9,0);
+    g.addColorStop(0,'transparent');g.addColorStop(.5,'rgba(95,232,255,.55)');g.addColorStop(1,'transparent');
+    wx.fillStyle=g;wx.fillRect(W*.1,sy,W*.8,1);
+    if(t<FORM){const k=t/FORM;drop(cx,top+k*k*10,R*(.3+.7*k),1.4+k*1.3)}      // se forma y se estira
+    else if(t<HIT){const k=(t-FORM)/FALL;drop(cx,top+10+(sy-top-10)*k*k,R*(1-.15*k),1.6+k*1.6)} // cae acelerando
+    else{
+      const s=(t-HIT)/1000;
+      for(let i=0;i<6;i++){                    // ondas
+        const a=s-i*.22;if(a<=0||a>3)continue;
+        const rx=Math.min(W*.46,340)*(1-Math.pow(1-a/3,2.2));
+        wx.strokeStyle=`rgba(130,232,255,${(1-a/3)*(1-i*.11)})`;wx.lineWidth=2.6*(1-a/3)+.4;
+        wx.beginPath();wx.ellipse(cx,sy,rx,rx*.17,0,0,7);wx.stroke();
+      }
+      wx.fillStyle='#c9f6ff';
+      for(const b of bits){                    // salpicadura
+        const y=sy+b.vy*s+430*s*s;if(y>sy+2)continue;
+        wx.beginPath();wx.arc(cx+b.vx*s,y,b.r,0,7);wx.fill();
+      }
+      if(s<.4){const h=Math.sin(s/.4*Math.PI)*24;wx.beginPath();wx.moveTo(cx-44*(.3+s),sy);wx.quadraticCurveTo(cx,sy-h*1.5,cx+44*(.3+s),sy);wx.strokeStyle='#bff4ff';wx.lineWidth=2;wx.stroke()}
+      if(s>.3&&s<.95){const k=(s-.3)/.65,h=Math.sin(k*Math.PI)*70;drop(cx,sy-h,5*(1-k*.4),1.5)} // gota de rebote
+    }
+    if(t<HIT+3800)waterRaf=requestAnimationFrame(frame);
+  }
+  waterRaf=requestAnimationFrame(frame);
+}
+
+function makeStars(){
+  const host=$('#stars'); host.innerHTML='';
+  for(let i=0;i<145;i++){
+    const s=document.createElement('i');s.className='star';
+    s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*76)+'%';
+    s.style.opacity=(.25+Math.random()*.75).toFixed(2);
+    s.style.setProperty('--d',(2+Math.random()*4)+'s');
+    s.style.animationDelay=(-Math.random()*5)+'s';
+    if(Math.random()>.88){s.style.width='3px';s.style.height='3px'}
+    host.appendChild(s);
+  }
+}
+let particles=[], raf=0, lastBurst=0, started=false;
+function resize(){canvas.width=Math.floor(innerWidth*devicePixelRatio);canvas.height=Math.floor(innerHeight*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+window.addEventListener('resize',resize);resize();
+function burst(x,y){
+  const colors=['#ffd9a8','#ff577c','#b6fff0','#d5b8ff','#ffffff'];
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  const count=55+Math.floor(Math.random()*35);
+  for(let i=0;i<count;i++){
+    const a=Math.PI*2*i/count+Math.random()*.08, speed=1.1+Math.random()*3.2;
+    particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*35,max:90,color,size:.7+Math.random()*1.6});
+  }
+}
+function animateFireworks(t){
+  const w=innerWidth,h=innerHeight;
+  ctx.clearRect(0,0,w,h);
+  if(t-lastBurst>850 && experience.classList.contains('sky-on')){
+    burst(w*(.12+Math.random()*.76),h*(.12+Math.random()*.43));lastBurst=t;
+  }
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.vy*=.992;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/p.max);
+    ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  raf=requestAnimationFrame(animateFireworks);
+}
+let runId=0;
+function reset(){
+  experience.classList.remove('sky-on');
+  water.classList.remove('calm');flowersHost.classList.remove('tied');
+  flowersHost.innerHTML='';
+  particles=[];ctx.clearRect(0,0,innerWidth,innerHeight);
+}
+async function run(){
+  const id=++runId;
+  const wait=async ms=>{await sleep(ms);return id===runId};
+  reset();makeStars();playWater();
+  if(!await wait(2900))return;
+  buildFlowers();flowersHost.getBoundingClientRect();
+  for(const i of roses.keys()){
+    const [stem,,head]=roseEls[i];
+    stem.parentNode.classList.add('grow');
+    setTimeout(()=>head.classList.add('grow'),900); // primero el tallo, luego florece
+    if(!await wait(300))return;
+  }
+  if(!await wait(3800))return;
+  water.classList.add('calm');
+  const t0=performance.now();              // las rosas se juntan
+  await new Promise(done=>(function step(now){
+    const k=Math.min(1,(now-t0)/2200);
+    if(id!==runId)return done();
+    setBouquet(k*k*(3-2*k));
+    k<1?requestAnimationFrame(step):done();
+  })(t0));
+  if(id!==runId)return;
+  flowersHost.classList.add('tied');       // papel y moño
+  if(!await wait(1500))return;
+  experience.classList.add('sky-on');
+  if(!started){started=true;raf=requestAnimationFrame(animateFireworks)}
+}
+replay.addEventListener('click',run);
+startButton.addEventListener('click',()=>{
+  startScreen.classList.add('leaving');
+  // La pantalla de bienvenida se desvanece antes de que aparezca la chispa.
+  setTimeout(()=>run(),650);
+});
+
+// ---- Aurora boreal: cortinas de rayos + montañas + reflejo ----
+const sky=$('#aurora'), ax=sky.getContext('2d');
+const buf=document.createElement('canvas'), bx=buf.getContext('2d');
+// tira vertical de color: violeta arriba, verde intenso en el borde inferior
+function strip(stops){
+  const c=document.createElement('canvas');c.width=1;c.height=256;
+  const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);
+  stops.forEach(([p,col])=>g.addColorStop(p,col));
+  x.fillStyle=g;x.fillRect(0,0,1,256);return c;
+}
+const green=strip([[0,'rgba(120,40,190,0)'],[.3,'rgba(130,60,200,.22)'],[.6,'rgba(20,170,150,.4)'],[.87,'rgba(60,255,140,.95)'],[.93,'rgba(200,255,200,.9)'],[1,'rgba(40,255,150,0)']]);
+const violet=strip([[0,'rgba(200,40,120,0)'],[.4,'rgba(170,50,170,.35)'],[.8,'rgba(60,120,255,.55)'],[.93,'rgba(60,230,200,.65)'],[1,'rgba(40,200,180,0)']]);
+// cortinas: altura base, ondulación, largo de los rayos, fuerza, velocidad, color
+const curtains=[
+  {y:.42,amp:.09,len:.38,a:.55,v:.6,img:violet,p:1.7},
+  {y:.55,amp:.11,len:.46,a:.85,v:1,img:green,p:0},
+  {y:.68,amp:.06,len:.28,a:.5,v:1.4,img:green,p:4.2}
+];
+let lastSky=0;
+function auroraFrame(now){
+  requestAnimationFrame(auroraFrame);
+  if(!experience.classList.contains('sky-on')||now-lastSky<33)return;
+  lastSky=now;
+  const W=experience.clientWidth,H=experience.clientHeight;
+  if(sky.width!==W||sky.height!==H){sky.width=W;sky.height=H;buf.width=Math.ceil(W/3);buf.height=Math.ceil(H/3)}
+  const w=buf.width,h=buf.height,t=now/1000;
+  bx.clearRect(0,0,w,h);bx.globalCompositeOperation='lighter';
+  for(const c of curtains){
+    for(let x=0;x<w;x++){
+      const u=x/w*(W/H>1?1:.6), s=t*c.v*.16+c.p;
+      const base=h*(c.y+c.amp*(Math.sin(u*5.2+s)+.5*Math.sin(u*11.7-s*1.6)));
+      const ray=.55+.25*Math.sin(u*90+Math.sin(u*23+s*2)*3+s*3)+.2*Math.sin(u*211-s*5);
+      const fold=Math.pow(.5+.5*Math.sin(u*7.3-s*1.3+Math.sin(u*3+s)*2),1.5);
+      const len=h*c.len*(.65+.55*ray);
+      bx.globalAlpha=Math.max(0,c.a*(.2+.8*fold)*(.45+.55*ray));
+      bx.drawImage(c.img,x,base-len,1.3,len);
+    }
+  }
+  ax.clearRect(0,0,W,H);
+  const water=H*.82;
+  ax.filter='blur(2px)';ax.drawImage(buf,0,0,W,H);
+  ax.filter='blur(22px)';ax.globalCompositeOperation='lighter';ax.globalAlpha=.55;ax.drawImage(buf,0,0,W,H);
+  ax.filter='none';ax.globalAlpha=1;ax.globalCompositeOperation='source-over';
+  // montañas en silueta
+  ax.fillStyle='#02050b';ax.beginPath();ax.moveTo(0,water);
+  for(let x=0;x<=W+8;x+=8){
+    const u=x/W, edge=.35+Math.abs(u-.5)*1.5;
+    ax.lineTo(x,water-H*edge*(.075+.035*Math.sin(u*13+1)+.018*Math.sin(u*37)+.008*Math.sin(u*101)));
+  }
+  ax.lineTo(W,water);ax.fill();
+  // agua oscura con reflejo ondulante
+  ax.fillStyle='#02060e';ax.fillRect(0,water,W,H-water);
+  ax.globalAlpha=.32;
+  for(let y=0;y<H-water;y+=3){
+    const sy=Math.max(0,(water-y*2.6)/H*h);
+    ax.drawImage(buf,0,sy,w,1,Math.sin(y*.21+t*1.6)*(2+y*.05),water+y,W,3);
+  }
+  ax.globalAlpha=1;
+}
+requestAnimationFrame(auroraFrame);
+</script>
+</body>
+</html>
